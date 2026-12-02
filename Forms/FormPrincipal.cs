@@ -1,39 +1,52 @@
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 
 namespace GestionClub
 {
-    // Fenêtre d'accueil : un bouton par interface
+    // Fenêtre d'accueil : l'utilisateur choisit son rôle.
+    // Les trois rôles correspondent aux acteurs du diagramme de cas d'utilisation.
     public class FormPrincipal : Form
     {
         public FormPrincipal()
         {
-            Text = "Club Sportif de Carthage";
-            ClientSize = new Size(420, 300);
-            StartPosition = FormStartPosition.CenterScreen;
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            MaximizeBox = false;
+            Ui.PreparerFenetre(this, "Club Sportif de Carthage", 460, 400);
 
-            Label titre = new Label
+            Controls.Add(new Label
             {
                 Text = "Gestion du club sportif",
                 Font = new Font("Segoe UI", 16, FontStyle.Bold),
                 AutoSize = true,
-                Location = new Point(85, 30)
-            };
-            Controls.Add(titre);
+                Location = new Point(95, 25)
+            });
+            Controls.Add(new Label
+            {
+                Text = "Qui êtes-vous ?",
+                Font = new Font("Segoe UI", 11),
+                AutoSize = true,
+                Location = new Point(172, 70)
+            });
 
-            Button btnMembres = new Button { Text = "Gestion des membres", Location = new Point(110, 95), Size = new Size(200, 40) };
-            btnMembres.Click += (s, e) => new FormMembres().ShowDialog();
-            Controls.Add(btnMembres);
+            Controls.Add(Ui.CreerBouton("Administrateur", 115, 115, 230, 48, (s, e) => OuvrirEspaceAdministrateur()));
+            Controls.Add(Ui.CreerBouton("Entraîneur", 115, 175, 230, 48, (s, e) => OuvrirEspaceEntraineur()));
+            Controls.Add(Ui.CreerBouton("Quitter", 115, 320, 230, 38, (s, e) => Application.Exit()));
+        }
 
-            Button btnSeances = new Button { Text = "Planning des séances", Location = new Point(110, 150), Size = new Size(200, 40) };
-            btnSeances.Click += (s, e) => new FormSeances().ShowDialog();
-            Controls.Add(btnSeances);
+        private void OuvrirEspaceAdministrateur()
+        {
+            FormMenu menu = new FormMenu("Espace administrateur");
+            menu.AjouterBouton("Gestion des membres et des cotisations", () => new FormMembres().ShowDialog());
+            menu.AjouterBouton("Consulter le planning", () => new FormPlanning().ShowDialog());
+            menu.AjouterRetour();
+            menu.ShowDialog();
+        }
 
-            Button btnQuitter = new Button { Text = "Quitter", Location = new Point(110, 205), Size = new Size(200, 40) };
-            btnQuitter.Click += (s, e) => Application.Exit();
-            Controls.Add(btnQuitter);
+        private void OuvrirEspaceEntraineur()
+        {
+            FormMenu menu = new FormMenu("Espace entraîneur");
+            menu.AjouterBouton("Planifier les séances (planning)", () => new FormSeances().ShowDialog());
+            menu.AjouterRetour();
+            menu.ShowDialog();
         }
     }
 }
