@@ -69,8 +69,7 @@ namespace GestionClub
             {
                 return db.Competitions
                     .Include(c => c.Discipline)
-                    .Include(c => c.Inscriptions)
-                    .OrderBy(c => c.Date)
+                    .Include("Inscriptions.Membre")                    .OrderBy(c => c.Date)
                     .ToList();
             }
         }
@@ -182,6 +181,53 @@ namespace GestionClub
 
             db.Competitions.Add(c);
             db.SaveChanges();
+        }
+
+        public Competition RechercherCompetition(int id)
+        {
+            return db.Competitions
+                .Include(c => c.Discipline)
+                .Include("Inscriptions.Membre")
+                .FirstOrDefault(c => c.Id == id);
+        }
+
+        // Enregistre les changements d'une compétition (infos, inscriptions, résultats)
+        public void ModifierCompetition(Competition c)
+        {
+            if (c == null)
+            {
+                throw new ArgumentNullException(nameof(c));
+            }
+
+            if (db.Entry(c).State == EntityState.Detached)
+            {
+                db.Competitions.Update(c);
+            }
+            db.SaveChanges();
+        }
+
+        public void SupprimerCompetition(int id)
+        {
+            Competition c = db.Competitions.Find(id);
+
+            if (c == null)
+            {
+                throw new InvalidOperationException($"Aucune compétition avec l'identifiant {id}.");
+            }
+
+            db.Competitions.Remove(c);   // ses inscriptions sont supprimées en cascade
+            db.SaveChanges();
+        }
+
+        // Inscriptions d'un membre (pour "Consulter ses résultats")
+        public List<Inscription> InscriptionsDuMembre(int membreId)
+        {
+            return db.Inscriptions
+                .Include(i => i.Competition)
+                .ThenInclude(c => c.Discipline)
+                .Where(i => i.Membre.Id == membreId)
+                .OrderByDescending(i => i.Competition.Date)
+                .ToList();
         }
     }
 }

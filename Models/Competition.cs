@@ -90,6 +90,30 @@ namespace GestionClub
             return nouvelle;
         }
 
+        public void DesinscrireMembre(Membre m)
+        {
+            if (m == null)
+            {
+                throw new ArgumentNullException(nameof(m));
+            }
+
+            Inscription trouvee = null;
+            foreach (Inscription i in inscriptions)
+            {
+                if (i.Membre == m)
+                {
+                    trouvee = i;
+                    break;
+                }
+            }
+
+            if (trouvee == null)
+            {
+                throw new InvalidOperationException("Ce membre n'est pas inscrit à cette compétition.");
+            }
+
+            inscriptions.Remove(trouvee);
+        }
         public void EnregistrerResultat(Membre m, string resultat)
         {
             foreach (Inscription i in inscriptions)

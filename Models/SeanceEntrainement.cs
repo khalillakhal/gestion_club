@@ -97,6 +97,20 @@ namespace GestionClub
             participants.Add(m);
         }
 
+        public void RetirerParticipant(Membre m)
+        {
+            if (m == null)
+            {
+                throw new ArgumentNullException(nameof(m));
+            }
+
+            if (!participants.Contains(m))
+            {
+                throw new InvalidOperationException("Ce membre ne participe pas à cette séance.");
+            }
+
+            participants.Remove(m);
+        }
         public void Annuler()
         {
             annulee = true;
