@@ -29,6 +29,7 @@ namespace GestionClub
 
             Controls.Add(Ui.CreerBouton("Administrateur", 115, 115, 230, 48, (s, e) => OuvrirEspaceAdministrateur()));
             Controls.Add(Ui.CreerBouton("Entraîneur", 115, 175, 230, 48, (s, e) => OuvrirEspaceEntraineur()));
+            Controls.Add(Ui.CreerBouton("Membre", 115, 235, 230, 48, (s, e) => OuvrirEspaceMembre()));
             Controls.Add(Ui.CreerBouton("Quitter", 115, 320, 230, 38, (s, e) => Application.Exit()));
         }
 
@@ -50,6 +51,16 @@ namespace GestionClub
             menu.AjouterBouton("Résultats des compétitions", () => new FormResultats().ShowDialog());
             menu.AjouterRetour();
             menu.ShowDialog();
+        }
+
+        private void OuvrirEspaceMembre()
+        {
+            // Le membre doit d'abord s'identifier (choisir son nom)
+            FormChoixMembre choix = new FormChoixMembre();
+            if (choix.ShowDialog() == DialogResult.OK)
+            {
+                new FormEspaceMembre(choix.MembreId).ShowDialog();
+            }
         }
     }
 }
