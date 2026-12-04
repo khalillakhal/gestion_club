@@ -36,6 +36,7 @@ namespace GestionClub
         {
             FormMenu menu = new FormMenu("Espace administrateur");
             menu.AjouterBouton("Gestion des membres et des cotisations", () => new FormMembres().ShowDialog());
+            menu.AjouterBouton("Compétitions et inscriptions", () => new FormCompetitions().ShowDialog());
             menu.AjouterBouton("Consulter le planning", () => new FormPlanning().ShowDialog());
             menu.AjouterRetour();
             menu.ShowDialog();

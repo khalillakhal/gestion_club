@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace GestionClub
@@ -29,6 +30,39 @@ namespace GestionClub
 
                 db.Membres.Add(m1);
                 db.Membres.Add(m2);
+                db.SaveChanges();
+            }
+
+            // Deux compétitions pour la démonstration :
+            // une passée (avec résultats) et une à venir
+            if (!db.Competitions.Any())
+            {
+                Discipline football = db.Disciplines.FirstOrDefault(d => d.Nom == "Football");
+                Discipline natation = db.Disciplines.FirstOrDefault(d => d.Nom == "Natation");
+                List<Membre> membresAJour = db.Membres.Where(m => m.CotisationPayee).Take(2).ToList();
+
+                if (football != null)
+                {
+                    Competition tournoi = new Competition(0, "Tournoi d'automne", DateTime.Today.AddDays(-14),
+                        "Stade municipal de Carthage", "Senior", football);
+
+                    foreach (Membre m in membresAJour)
+                        tournoi.InscrireMembre(m);
+
+                    if (membresAJour.Count > 0)
+                        tournoi.EnregistrerResultat(membresAJour[0], "1ère place");
+                    if (membresAJour.Count > 1)
+                        tournoi.EnregistrerResultat(membresAJour[1], "3e place");
+
+                    db.Competitions.Add(tournoi);
+                }
+
+                if (natation != null)
+                {
+                    db.Competitions.Add(new Competition(0, "Championnat régional de natation", DateTime.Today.AddDays(20),
+                        "Piscine olympique de Radès", "Junior", natation));
+                }
+
                 db.SaveChanges();
             }
         }
