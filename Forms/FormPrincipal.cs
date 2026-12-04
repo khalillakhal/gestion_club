@@ -46,6 +46,7 @@ namespace GestionClub
         {
             FormMenu menu = new FormMenu("Espace entraîneur");
             menu.AjouterBouton("Planifier les séances (planning)", () => new FormSeances().ShowDialog());
+            menu.AjouterBouton("Participants aux séances", () => new FormParticipants().ShowDialog());
             menu.AjouterRetour();
             menu.ShowDialog();
         }
