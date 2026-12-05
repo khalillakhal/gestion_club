@@ -1,0 +1,103 @@
+classDiagram
+    direction TB
+
+    class Personne {
+        <<abstract>>
+        -int id
+        -string nom
+        -string prenom
+        -DateTime dateNaissance
+        -string email
+        -string telephone
+        +AfficherInfos() string
+        +ToString() string
+    }
+
+    class Membre {
+        -DateTime dateInscription
+        -bool cotisationPayee
+        +PayerCotisation() void
+    }
+
+    class Entraineur {
+        -string specialite
+        +PlanifierSeance(date, duree, lieu, discipline) SeanceEntrainement
+    }
+
+    class Discipline {
+        -int id
+        -string nom
+    }
+
+    class SeanceEntrainement {
+        -int id
+        -DateTime date
+        -TimeSpan duree
+        -string lieu
+        -bool annulee
+        +AjouterParticipant(m: Membre) void
+        +RetirerParticipant(m: Membre) void
+        +Annuler() void
+    }
+
+    class Competition {
+        -int id
+        -string nom
+        -DateTime date
+        -string lieu
+        -string categorie
+        +InscrireMembre(m: Membre) Inscription
+        +DesinscrireMembre(m: Membre) void
+        +EnregistrerResultat(m: Membre, resultat: string) void
+    }
+
+    class Inscription {
+        -DateTime dateInscription
+        -string resultat
+    }
+
+    class Club {
+        -string nom
+        -string adresse
+        +AjouterMembre(m: Membre) void
+        +ModifierMembre(m: Membre) void
+        +SupprimerMembre(id: int) void
+        +RechercherMembre(id: int) Membre
+        +AjouterSeance(s: SeanceEntrainement) void
+        +ModifierSeance(s: SeanceEntrainement) void
+        +SupprimerSeance(id: int) void
+        +RechercherSeance(id: int) SeanceEntrainement
+        +AjouterCompetition(c: Competition) void
+        +ModifierCompetition(c: Competition) void
+        +SupprimerCompetition(id: int) void
+        +RechercherCompetition(id: int) Competition
+        +InscriptionsDuMembre(id: int) List~Inscription~
+    }
+
+    class ClubContext {
+        <<DbContext>>
+        +DbSet~Personne~ Personnes
+        +DbSet~Membre~ Membres
+        +DbSet~Entraineur~ Entraineurs
+        +DbSet~Discipline~ Disciplines
+        +DbSet~SeanceEntrainement~ Seances
+        +DbSet~Competition~ Competitions
+        +DbSet~Inscription~ Inscriptions
+    }
+
+    Personne <|-- Membre
+    Personne <|-- Entraineur
+
+    Club "1" o-- "0..*" Membre : possède
+    Club "1" o-- "0..*" Entraineur : emploie
+    Club "1" o-- "0..*" Discipline : propose
+    Club "1" o-- "0..*" SeanceEntrainement : organise
+    Club "1" o-- "0..*" Competition : organise
+    Club ..> ClubContext : utilise
+
+    Entraineur "1" -- "0..*" SeanceEntrainement : anime
+    Discipline "1" -- "0..*" SeanceEntrainement : concerne
+    Discipline "1" -- "0..*" Competition : concerne
+    Membre "0..*" -- "0..*" SeanceEntrainement : participe à
+    Membre "1" -- "0..*" Inscription : s'inscrit
+    Competition "1" -- "0..*" Inscription : reçoit

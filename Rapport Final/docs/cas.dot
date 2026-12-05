@@ -1,0 +1,35 @@
+digraph CasUtilisation {
+    rankdir=LR;
+    graph [fontname="Helvetica", fontsize=14, pad=0.4, nodesep=0.35, ranksep=1.1,
+           label="Diagramme de cas d'utilisation général - Gestion d'un club sportif", labelloc=t, fontsize=18];
+    node  [fontname="Helvetica", fontsize=12];
+    edge  [arrowhead=none, color="#333333", penwidth=1.3];
+
+    Admin [shape=none, image="acteur.png", label="Administrateur", labelloc=b, height=1.6, imagepos=tc, fontsize=13];
+    Mem   [shape=none, image="acteur.png", label="Membre", labelloc=b, height=1.6, imagepos=tc, fontsize=13];
+    Coach [shape=none, image="acteur.png", label="Entraîneur", labelloc=b, height=1.6, imagepos=tc, fontsize=13];
+
+    subgraph cluster_systeme {
+        label="Système de gestion du club sportif"; fontsize=14; fontname="Helvetica-Bold";
+        style=rounded; color="#333333"; penwidth=1.5;
+        node [shape=ellipse, style=filled, fillcolor="#eef3fb", color="#4a6fa5", width=2.9];
+
+        UC1  [label="Inscrire un membre"];
+        UC2  [label="Modifier ou supprimer\nun membre"];
+        UC3  [label="Gérer les cotisations"];
+        UC4  [label="Créer une compétition"];
+        UC5  [label="Gérer les inscriptions\naux compétitions"];
+        UC10 [label="S'inscrire à\nune compétition"];
+        UC11 [label="Consulter ses résultats"];
+        UC9  [label="Consulter le planning"];
+        UC6  [label="Planifier une séance\nd'entraînement"];
+        UC7  [label="Gérer les participants\naux séances"];
+        UC8  [label="Enregistrer les résultats"];
+    }
+
+    { rank=same; Admin; Mem; }
+
+    Admin -> UC1; Admin -> UC2; Admin -> UC3; Admin -> UC4; Admin -> UC5; Admin -> UC9;
+    Mem -> UC9; Mem -> UC10; Mem -> UC11;
+    UC6 -> Coach; UC7 -> Coach; UC8 -> Coach; UC9 -> Coach;
+}
