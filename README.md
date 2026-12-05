@@ -14,6 +14,17 @@ Nécessite Visual Studio avec le SDK .NET 10.
 La base `club.db` est copiée automatiquement à côté de l'exécutable (`bin\Debug\net10.0-windows\`).
 Si elle est absente, elle est recréée au démarrage à partir des migrations (`Database.Migrate()`).
 
+## Fonctionnalités (par rôle)
+
+Au démarrage, l'utilisateur choisit son rôle (acteurs du diagramme de cas d'utilisation).
+
+| Rôle | Fonctionnalités |
+| --- | --- |
+| **Administrateur** | Inscrire, modifier, supprimer un membre · gérer les cotisations · créer, modifier, supprimer une compétition · inscrire / désinscrire des membres · consulter le planning |
+| **Entraîneur** | Planifier, modifier, annuler une séance · gérer les participants aux séances · enregistrer les résultats des compétitions · consulter le planning |
+| **Membre** | S'identifier · consulter le planning (et ses participations) · s'inscrire à une compétition à venir · consulter ses compétitions et ses résultats |
+
+Principales règles métier : un entraîneur n'anime que sa spécialité ; pas de séance dans le passé ni de conflit d'horaire (même entraîneur, même lieu ou même participant) ; une séance annulée n'est plus modifiable ; seuls les membres à jour de cotisation participent aux séances et aux compétitions ; les résultats ne sont saisis qu'une fois la compétition passée ; pas de doublon de membre ni de compétition.
 ## Objectif 3 : intégration de la base de données
 
 - `Data/ClubContext.cs` : le DbContext qui relie nos classes à la base SQLite.
